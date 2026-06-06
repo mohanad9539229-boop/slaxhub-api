@@ -1,249 +1,130 @@
 ```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SLAX CODE | Source Code Viewer</title>
-    <!-- استيراد الخطوط الفاخرة للواجهة -->
+    
+    <!-- الأيقونات المحدثة لعام 2026 -->
+    <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+    
+    <!-- Open Graph / Facebook (تحديث البيانات لعام 2026 وإزالة أي إشارة لـ Arena) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.site/">
+    <meta property="og:title" content="SLAX CODE | Source Code Viewer">
+    <meta property="og:description" content="SLAX CODE - استعراض وتحليل الأكواد البرمجية لعام 2026">
+    <meta property="og:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.site/">
+    <meta property="twitter:title" content="SLAX CODE | Source Code Viewer">
+    <meta property="twitter:description" content="SLAX CODE - استعراض وتحليل الأكواد البرمجية لعام 2026">
+    <meta property="twitter:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        :root {
-            --primary: #ff2222; /* أحمر SLAX المتوهج */
-            --primary-glow: rgba(255, 34, 34, 0.6);
-        }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #f5f5f5;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
 
-        html, body {
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-            background: #000;
-            font-family: 'Inter', sans-serif;
-            cursor: none; /* إخفاء مؤشر الماوس التقليدي لتفعيل المؤشر المخصص */
-        }
+      /* حاوية عرض الصفحة الرئيسية بكامل الشاشة */
+      .iframe-container {
+        flex: 1;
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        overflow: hidden;
+      }
 
-        /* مؤشر ماوس مخصص تفاعلي باللون الأحمر */
-        #cursor { 
-            position: fixed; 
-            width: 6px; 
-            height: 6px; 
-            background: #fff; 
-            border-radius: 50%; 
-            pointer-events: none; 
-            z-index: 9999; 
-            transform: translate(-50%, -50%); 
-            transition: width 0.15s, height 0.15s, opacity 0.3s; 
-            box-shadow: 0 0 10px var(--primary); 
-        }
-        #cursor-ring { 
-            position: fixed; 
-            width: 40px; 
-            height: 40px; 
-            border: 1px solid var(--primary-glow); 
-            border-radius: 50%; 
-            pointer-events: none; 
-            z-index: 9998; 
-            transform: translate(-50%, -50%); 
-            transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s, opacity 0.3s; 
-        }
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
 
-        /* خلفية الفيديو المطلوبة بملء الشاشة بالكامل */
-        .video-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .video-background video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.85; /* وضوح عالٍ جداً لخلفية الفيديو */
-        }
-        .video-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%);
-        }
-
-        /* تأثير التشويش السينمائي الجمالي */
-        .noise { 
-            position: fixed; 
-            inset: 0; 
-            z-index: 2; 
-            pointer-events: none; 
-            opacity: 0.02; 
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); 
-        }
-
-        /* حاوية الـ iframe بملء الشاشة بالكامل فوق الفيديو */
-        .iframe-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 5;
-            overflow: hidden;
-            background: transparent;
-        }
-
-        iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-            background: transparent;
-        }
-
-        /* زر كتم وتشغيل الصوت الاحترافي والوحيد في الصفحة */
-        .sound-control-btn {
-            position: fixed;
-            bottom: 2rem;
-            left: 2rem;
-            z-index: 100;
-            background: rgba(255, 34, 34, 0.2);
-            border: 1px solid var(--primary);
-            color: #fff;
-            padding: 1rem;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 0 15px var(--primary-glow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-        .sound-control-btn:hover {
-            transform: scale(1.1);
-            background: var(--primary);
-            color: #000;
-            box-shadow: 0 0 25px var(--primary);
-        }
+      /* شريط سفلي بسيط واحترافي يحمل حقوق عام 2026 بدلاً من إعلانات التتبع */
+      .clean-footer {
+        position: fixed;
+        bottom: 10px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        color: #666;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        z-index: 100;
+        pointer-events: none;
+        user-select: none;
+        direction: ltr;
+      }
     </style>
 </head>
 <body>
 
-    <!-- مؤشر الفأرة التفاعلي الفاخر -->
-    <div id="cursor"></div>
-    <div id="cursor-ring"></div>
-    <div class="noise"></div>
-    
-    <!-- خلفية الفيديو المخصصة والمحددة من قبلك بملء الشاشة بالكامل -->
-    <div class="video-background">
-        <video autoplay loop muted playsinline id="bgVideo">
-            <source src="https://www.image2url.com/r2/default/videos/1780687433252-c4b32f32-aee3-4e5d-b625-ac2870adcd86.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay"></div>
+    <!-- حاوية عرض الموقع الأساسي بدون أي تتبع أو إعلانات خارجية -->
+    <div class="iframe-container">
+      <iframe id="preview-iframe" src="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" allow="
+          accelerometer;
+          autoplay;
+          camera;
+          encrypted-media;
+          fullscreen;
+          geolocation;
+          gyroscope;
+          microphone;
+          midi;
+          clipboard-read;
+          clipboard-write;
+          usb;
+          vr;
+          xr-spatial-tracking;
+          screen-wake-lock;
+          magnetometer;
+          ambient-light-sensor;
+          battery;
+          gamepad;
+          picture-in-picture;
+          display-capture;
+          bluetooth;
+        " referrerpolicy="origin-when-cross-origin"></iframe>
     </div>
 
-    <!-- زر الصوت الموحد والوحيد للتحكم بفيديو الخلفية -->
-    <button class="sound-control-btn" id="soundToggle" title="تشغيل/إيقاف الصوت">
-        <svg id="soundIcon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.17 9H2v6h2.17L9 19.83V4.17L4.17 9z"/>
-        </svg>
-    </button>
-
-    <!-- حاوية الـ iframe بملء الشاشة بالكامل وبدون أي علامات أو إشعارات خارجية -->
-    <div class="iframe-container">
-        <iframe 
-            id="preview-iframe" 
-            src="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" 
-            sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" 
-            allow="accelerometer; autoplay; camera; encrypted-media; fullscreen; geolocation; gyroscope; microphone; midi; clipboard-read; clipboard-write; usb; vr; xr-spatial-tracking; screen-wake-lock; magnetometer; ambient-light-sensor; battery; gamepad; picture-in-picture; display-capture; bluetooth;" 
-            referrerpolicy="origin-when-cross-origin">
-        </iframe>
+    <!-- إشارة السنة الجديدة 2026 بطريقة أنيقة ومبسطة -->
+    <div class="clean-footer">
+        © 2026 SLAX CODE. All rights reserved.
     </div>
 
     <script>
-        // --- تأثير حركة الماوس والمؤشر المخصص ---
-        const cursor = document.getElementById('cursor');
-        const ring = document.getElementById('cursor-ring');
-        let mx = 0, my = 0, rx = 0, ry = 0;
-        
-        document.addEventListener('mousemove', e => { 
-            mx = e.clientX; 
-            my = e.clientY; 
-            cursor.style.left = mx + 'px'; 
-            cursor.style.top = my + 'px'; 
-        });
-
-        (function anim() { 
-            rx += (mx - rx) * 0.2; 
-            ry += (my - ry) * 0.2; 
-            ring.style.left = rx + 'px'; 
-            ring.style.top = ry + 'px'; 
-            requestAnimationFrame(anim); 
-        })();
-        
-        // تفاعل الماوس والمؤشر مع زر الصوت الموحد
-        const soundToggle = document.getElementById('soundToggle');
-        soundToggle.addEventListener('mouseenter', () => { 
-            ring.style.width = '60px'; 
-            ring.style.height = '60px'; 
-            ring.style.background = 'rgba(255, 34, 34, 0.1)';
-            ring.style.borderColor = 'var(--primary)'; 
-        });
-        soundToggle.addEventListener('mouseleave', () => { 
-            ring.style.width = '40px'; 
-            ring.style.height = '40px'; 
-            ring.style.background = 'transparent';
-            ring.style.borderColor = 'var(--primary-glow)'; 
-        });
-
-        // إخفاء مؤشر الماوس المخصص عند التواجد بداخل الـ iframe لضمان سلاسة التحكم واللعب داخل اللعبة المعروضة
-        const iframeContainer = document.querySelector('.iframe-container');
-        iframeContainer.addEventListener('mouseenter', () => {
-            cursor.style.opacity = '0';
-            ring.style.opacity = '0';
-        });
-        iframeContainer.addEventListener('mouseleave', () => {
-            cursor.style.opacity = '1';
-            ring.style.opacity = '1';
-        });
-
-        // --- التحكم بالصوت الموحد والوحيد في الصفحة ---
-        const bgVideo = document.getElementById('bgVideo');
-        const soundIcon = document.getElementById('soundIcon');
-
-        soundToggle.addEventListener('click', () => {
-            if (bgVideo.muted) {
-                bgVideo.muted = false;
-                // تغيير الأيقونة للتعبير عن تفعيل الصوت
-                soundIcon.innerHTML = `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`;
-                soundToggle.style.background = 'rgba(74, 222, 128, 0.15)';
-                soundToggle.style.borderColor = '#4ade80';
-            } else {
-                bgVideo.muted = true;
-                // إرجاع أيقونة كتم الصوت
-                soundIcon.innerHTML = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.17 9H2v6h2.17L9 19.83V4.17L4.17 9z"/>`;
-                soundToggle.style.background = 'rgba(255, 34, 34, 0.1)';
-                soundToggle.style.borderColor = 'var(--primary)';
-            }
-        });
-
-        // التركيز التلقائي على الـ iframe عند التشغيل
-        const iframe = document.getElementById("preview-iframe");
-        iframe.addEventListener("load", () => iframe.focus());
+      // جعل التركيز تلقائياً على محتوى الـ iframe بمجرد التحميل لتسهيل التفاعل والتصفح
+      const iframe = document.getElementById("preview-iframe");
+      iframe.addEventListener("load", () => iframe.focus());
     </script>
+
 </body>
 </html>
 
