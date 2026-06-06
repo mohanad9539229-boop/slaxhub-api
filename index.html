@@ -1,29 +1,26 @@
-```html
-<!DOCTYPE html>
+
+<DOCTYPE html>
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SLAX CODE | Source Code Viewer</title>
     
-    <!-- الأيقونات لعام 2026 -->
     <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
     <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
     
-    <!-- Open Graph / Facebook (محدث لعام 2026 وبدون تتبع) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.site/">
     <meta property="og:title" content="SLAX CODE | Source Code Viewer">
-    <meta property="og:description" content="SLAX CODE - استعراض وتحليل الأكواد البرمجية لعام 2026">
+    <meta property="og:description" content="SLAX CODE - 2026">
     <meta property="og:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.site/">
     <meta property="twitter:title" content="SLAX CODE | Source Code Viewer">
-    <meta property="twitter:description" content="SLAX CODE - استعراض وتحليل الأكواد البرمجية لعام 2026">
+    <meta property="twitter:description" content="SLAX CODE - 2026">
     <meta property="twitter:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +28,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     
     <style>
-      /* تصفير تام لجميع الهوامش والحدود لمنع أي شريط أبيض أو فراغات */
       * {
         margin: 0;
         padding: 0;
@@ -45,11 +41,10 @@
         margin: 0;
         padding: 0;
         overflow: hidden;
-        background-color: #0e1117; /* خلفية داكنة متناسقة لمنع وميض الشاشة الأبيض أثناء تحميل الصفحة */
+        background-color: #0e1117;
         font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
 
-      /* حاوية الـ iframe تملأ الشاشة 100% بالكامل دون أي هوامش */
       .iframe-container {
         width: 100%;
         height: 100%;
@@ -75,7 +70,6 @@
 </head>
 <body>
 
-    <!-- عرض المحتوى بكامل الشاشة ومطابق للمقاسات الأصلية بنسبة 100% -->
     <div class="iframe-container">
       <iframe id="preview-iframe" src="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" allow="
           accelerometer;
@@ -104,12 +98,9 @@
     </div>
 
     <script>
-      // تفعيل التركيز التلقائي على محتوى الـ iframe بمجرد انتهاء التحميل
       const iframe = document.getElementById("preview-iframe");
       iframe.addEventListener("load", () => iframe.focus());
     </script>
 
 </body>
 </html>
-
-```
