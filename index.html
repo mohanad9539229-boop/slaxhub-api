@@ -1,191 +1,327 @@
-```html
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
+<html><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SLAX HUB API | Premium Execution</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAX CODE | Source Code Viewer</title>
+    <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/">
+    <meta property="og:title" content="SLAX CODE | Source Code Viewer">
+    <meta property="og:description" content="Check out what I built in Arena's Code Arena - Content is user-generated and unverified">
+    <meta property="og:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/">
+    <meta property="twitter:title" content="SLAX CODE | Source Code Viewer">
+    <meta property="twitter:description" content="Check out what I built in Arena's Code Arena - Content is user-generated and unverified">
+    <meta property="twitter:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <script type="text/javascript" async="" src="/ph/static/array.js"></script><script>
+      const REPORT_SURVEY_ID = "019a46ef-f7dd-0000-58be-14fbb8b91d15";
+      const MESSAGE_ID = "019e9cc4-b669-783e-a38b-1d21d0e12d2a";
+      const EVALUATION_SESSION_ID = "019e9cb7-2be5-7673-a28a-9bca4ce07740";
+      const getStorageKey = (prefix) => `${prefix}_${MESSAGE_ID}`;
+      const hasStorageKey = (prefix) => !!localStorage.getItem(getStorageKey(prefix));
+
+      // snippet below comes from posthog's documentation for running in html pages
+      // prettier-ignore
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+      const POSTHOG_API_KEY = "phc_LG7IJbVJqBsk584rbcKca0D5lV2vHguiijDrVji7yDM";
+      if (POSTHOG_API_KEY) {
+        posthog.init(POSTHOG_API_KEY, {
+          api_host: "/ph",
+          ui_host: "https://us.posthog.com",
+          person_profiles: "identified_only",
+          autocapture: false,
+          disable_session_recording: true,
+          before_send: (event) => {
+            if (event.event === "survey sent") {
+              // On the first survey answer sent, also send the report event
+              if (!hasStorageKey("code_reported")) {
+                localStorage.setItem(getStorageKey("code_reported"), "true");
+                posthog.capture?.("code_preview_banner_report");
+              }
+              // When the survey is completed, hide the report button
+              if (event.properties?.$survey_completed === true) {
+                localStorage.setItem(getStorageKey("survey_completed"), "true");
+                document.querySelector(".report-content-btn").style.display = "none";
+              }
+            }
+            return event;
+          },
+        });
+        posthog.register({ message_id: MESSAGE_ID, evaluation_session_id: EVALUATION_SESSION_ID });
+      }
+    </script>
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-        
-        :root {
-            --bg-base: #060101;
-            --primary: #ff2222; /* أحمر ساطع */
-            --primary-glow: rgba(255, 34, 34, 0.6);
-            --gradient-aurora: linear-gradient(135deg, #ff2222, #990000, #ff5555);
-            --text-main: #ffffff;
-            --border-light: rgba(255, 255, 255, 0.18);
-        }
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-        html { scroll-behavior: smooth; overflow-x: hidden; }
-        body { background: var(--bg-base); color: var(--text-main); font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: none; }
-        ::selection { background: var(--primary-glow); color: #fff; }
+a {
+  text-decoration: none;
+}
 
-        /* مؤشر ماوس مخصص */
-        #cursor { position: fixed; width: 6px; height: 6px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s; box-shadow: 0 0 10px var(--primary); }
-        #cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid var(--primary-glow); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s; }
-        
-        /* خلفية الفيديو */
-        .video-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -10; overflow: hidden; pointer-events: none; }
-        .video-background video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-        .video-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 1, 1, 0.45) 0%, rgba(6, 1, 1, 0.85) 100%); z-index: -9; }
-        
-        /* زر الصوت */
-        .sound-control-btn { position: fixed; bottom: 2rem; left: 2rem; z-index: 9999; background: rgba(255, 34, 34, 0.25); border: 2px solid var(--primary); color: #fff; padding: 1rem; border-radius: 50%; cursor: pointer; box-shadow: 0 0 15px var(--primary-glow); display: flex; align-items: center; justify-content: center; transition: all 0.3s; backdrop-filter: blur(10px); }
-        .sound-control-btn:hover { transform: scale(1.1); background: var(--primary); color: #000; }
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
 
-        /* شريط التنقل */
-        nav { position: fixed; top: 0; width: 100%; z-index: 9990; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; transition: all 0.5s; border-bottom: 1px solid transparent; background: rgba(6, 1, 1, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .nav-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 800; letter-spacing: 0.15em; color: #ffffff; text-decoration: none; display: flex; align-items: center; gap: 0.8rem; z-index: 9995; text-shadow: 0 0 15px var(--primary-glow); }
-        .nav-logo svg { filter: drop-shadow(0 0 12px var(--primary-glow)); animation: floatLogo 3s ease-in-out infinite; }
-        
-        /* القسم الرئيسي */
-        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 1.5rem 4rem; position: relative; z-index: 55; }
-        .hero-badge { display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.6rem 1.6rem; border-radius: 30px; border: 2px solid rgba(255,34,34,0.4); background: rgba(6,1,1,0.9); backdrop-filter: blur(10px); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #ffffff; margin-bottom: 2rem; box-shadow: 0 0 30px rgba(255, 34, 34, 0.4); }
-        .badge-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 12px var(--primary), 0 0 20px var(--primary); animation: pulse 2s infinite; }
-        .hero-title { font-family: 'Outfit', sans-serif; font-size: clamp(3rem, 8vw, 7.5rem); font-weight: 900; line-height: 1; color: #ffffff; margin-bottom: 1.5rem; text-shadow: 0 4px 20px rgba(0,0,0,0.95); }
-        .hero-title em { font-style: normal; background: var(--gradient-aurora); -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 35px rgba(255, 34, 34, 0.8)); }
-        .hero-desc { font-size: 1.15rem; color: #ffffff; max-width: 650px; margin: 0 auto 3rem; line-height: 1.8; font-weight: 700; text-shadow: 0 3px 20px rgba(0,0,0,1); }
-        
-        /* زر الديسكورد */
-        .hero-action-area { display: flex; flex-direction: column; gap: 1.2rem; width: 100%; max-width: 350px; margin: 0 auto; z-index: 70; }
-        .btn-discord-wide { width: 100%; padding: 1.2rem; border-radius: 12px; border: 2px solid var(--primary); background: rgba(6,1,1,0.9); color: #ffffff; font-size: 1rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 12px; backdrop-filter: blur(10px); transition: all 0.3s; box-shadow: 0 4px 25px rgba(255,34,34,0.4); }
-        .btn-discord-wide:hover { background: var(--primary); color: #000000; box-shadow: 0 10px 35px var(--primary-glow); transform: translateY(-4px); }
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
 
-        /* منطقة كود النسخ (Loadstring) */
-        .loader-wrap { width: 100%; max-width: 800px; margin: 3rem auto 0; position: relative; z-index: 120; }
-        .code-block-wrapper { background: linear-gradient(180deg, rgba(28, 6, 6, 0.9) 0%, rgba(10, 2, 2, 0.95) 100%); border: 2px solid var(--border-light); border-radius: 16px; overflow: hidden; backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255, 34, 34, 0.15); text-align: left; direction: ltr; }
-        .code-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: rgba(0,0,0,0.8); border-bottom: 1px solid var(--border-light); }
-        .code-title { display: flex; align-items: center; gap: 0.7rem; font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: 0.05em; }
-        .copy-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border-light); color: #fff; cursor: pointer; transition: all 0.3s; padding: 0.6rem; border-radius: 8px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .copy-btn:hover { color: var(--primary); background: rgba(255, 34, 34, 0.15); border-color: var(--primary); transform: scale(1.05); }
-        .copy-btn.copied { color: #4ade80; background: rgba(74, 222, 128, 0.15); border-color: #4ade80; }
-        .code-content { padding: 2rem 1.5rem; overflow-x: auto; }
-        .code-content pre { margin: 0; font-family: 'Space Grotesk', monospace; font-size: 0.95rem; line-height: 1.8; color: #fff; white-space: pre-wrap; word-wrap: break-word; }
-        .hl-func { color: #f87171; font-weight: 600; }
-        .hl-string { color: #4ade80; }
+/* Banner styles */
+.floating-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  will-change: transform, opacity;
+}
 
-        @media (max-width: 960px) {
-            nav { padding: 1rem 1.5rem; justify-content: center; }
-            .hero { padding-top: 6rem; }
-            .hero-title { font-size: 3rem; }
-            .hero-desc { font-size: 1.1rem; }
-        }
-        
-        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+@keyframes slideIn {
+  from {
+    transform: translateY(100px) translateZ(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) translateZ(0);
+    opacity: 1;
+  }
+}
+
+.floating-banner.dismissed {
+  animation: slideOut 0.3s ease-out forwards;
+}
+
+@keyframes slideOut {
+  to {
+    transform: translateY(100px) translateZ(0);
+    opacity: 0;
+  }
+}
+
+.banner-padding {
+  padding: 10px 16px;
+}
+
+.banner-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.banner-logo {
+  display: flex;
+  align-items: center;
+  color: #2d2d2d;
+  flex-shrink: 0;
+}
+
+.banner-logo svg {
+  height: 28px;
+  width: auto;
+}
+
+.banner-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banner-text {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.banner-upper-text {
+  color: #151617;
+  font-size: 14px;
+}
+
+.banner-lower-text {
+  color: #878c9f;
+  font-size: 10px;
+}
+
+.banner-action-container {
+  border-left: 1px solid rgba(45, 47, 53, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.action-btn:hover {
+  color: #2d2d2d;
+}
+
+/* Iframe container styles */
+.iframe-container {
+  flex: 1;
+  position: relative;
+  background: white;
+  overflow: hidden;
+  min-height: 0;
+}
+
+iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
     </style>
-</head>
-<body>
-    <div id="cursor"></div>
-    <div id="cursor-ring"></div>
-    
-    <div class="video-background">
-        <video autoplay loop muted playsinline id="bgVideo">
-            <source src="https://www.image2url.com/r2/default/videos/1780687433252-c4b32f32-aee3-4e5d-b625-ac2870adcd86.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay"></div>
+  <style type="text/css" id="__via_marker__"></style></head>
+  <body data-ryu-obtrusive-scrollbars="false">
+    <svg style="display: none">
+      <symbol id="icon-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+    </svg>
+
+    <div class="floating-banner" id="floating-banner">
+      <a href="https://arena.ai/code" target="_blank" rel="noopener noreferrer" class="banner-link-wrapper banner-padding" onclick="onCodePreviewBannerCTAClicked(event)">
+        <div class="banner-logo"><svg width="167" height="124" viewBox="0 0 167 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M57.5364 53.3142C52.1508 53.3142 47.7887 57.6763 47.7887 63.0618V123.88H53.9963V63.0618C53.9963 61.0989 55.5902 59.505 57.5531 59.505C59.5161 59.505 61.11 61.0989 61.11 63.0618V123.88H67.3176V63.0618C67.3176 57.6763 62.9555 53.3142 57.5699 53.3142H57.5364Z" fill="currentColor"></path>
+  <path d="M109.121 53.3142C103.735 53.3142 99.3734 57.6763 99.3734 63.0618V123.88H105.581V63.0618C105.581 61.0989 107.175 59.505 109.138 59.505C111.101 59.505 112.695 61.0989 112.695 63.0618V123.88H118.902V63.0618C118.902 57.6763 114.54 53.3142 109.155 53.3142H109.121Z" fill="currentColor"></path>
+  <path d="M83.3286 53.3142C77.9431 53.3142 73.5809 57.6763 73.5809 63.0618V123.88H79.7886V63.0618C79.7886 61.0989 81.3824 59.505 83.3454 59.505C85.3083 59.505 86.9022 61.0989 86.9022 63.0618V123.88H93.1098V63.0618C93.1098 57.6763 88.7477 53.3142 83.3622 53.3142H83.3286Z" fill="currentColor"></path>
+  <path d="M143.782 28.035L148.077 20.5691H158.06L166.667 0H0L8.60681 20.5691H18.5894L22.8676 28.035C14.5292 30.8872 7.66727 38.135 7.66727 49.0571C7.66727 59.9792 15.5526 69.2235 27.3639 69.2235C29.9477 69.2235 32.3468 68.6867 34.4776 67.7471V123.901H40.6684V62.7978C42.6146 60.1637 43.7555 56.8754 43.8393 53.1508C43.8393 53.1005 43.8561 53.0333 43.8561 52.9662C43.8561 52.9159 43.8393 52.8823 43.8393 52.832C43.8393 52.7985 43.8561 52.7649 43.8561 52.7314C43.8561 52.681 43.8393 52.6307 43.8393 52.5636C43.7722 50.047 43.1011 47.6981 41.9267 45.7016H124.74C123.566 47.6981 122.894 50.047 122.827 52.5636C122.827 52.6307 122.811 52.681 122.811 52.7314V52.9662C122.811 52.9662 122.827 53.1005 122.827 53.1508C122.911 56.8754 124.052 60.1637 125.998 62.7978V123.901H132.189V67.7471C134.32 68.6867 136.702 69.2235 139.303 69.2235C151.097 69.2235 158.999 59.5765 158.999 49.0571C158.999 38.5377 152.121 30.8872 143.782 28.035ZM12.734 14.3615L9.31146 6.20764H157.355L153.933 14.3615H12.734ZM140.93 20.5691L137.491 26.5586H29.1759L25.7365 20.5691H140.93ZM139.303 63.0159C133.246 63.0159 129.085 58.9222 129.018 52.8991C129.052 48.6377 131.803 45.7855 135.796 45.7352H135.914C138.414 45.7352 140.46 47.7988 140.46 49.9631V50.0637C140.41 51.3221 139.403 52.2951 138.145 52.2951C136.434 52.2951 135.041 53.6877 135.041 55.399C135.041 57.1103 136.434 58.5028 138.145 58.5028C142.843 58.5028 146.685 54.6943 146.685 49.9631C146.685 49.8121 146.651 49.6611 146.634 49.5269C146.383 43.9736 141.836 39.5443 135.83 39.5443H83.3166L82.9139 39.5275H82.4945L30.8369 39.5443C24.8305 39.5443 20.2839 43.9736 20.0322 49.5269C20.0154 49.6611 19.9819 49.8121 19.9819 49.9631C19.9819 54.6943 23.8239 58.5028 28.5216 58.5028C30.2329 58.5028 31.6254 57.1103 31.6254 55.399C31.6254 53.6877 30.2329 52.2951 28.5216 52.2951C27.2633 52.2951 26.2566 51.3221 26.1895 50.0637C26.1895 50.0302 26.2063 49.9966 26.2063 49.9631C26.2063 47.7988 28.2364 45.7352 30.753 45.7352H30.8536C34.8634 45.7855 37.6149 48.6377 37.6485 52.8991C37.5814 58.9222 33.4038 63.0159 27.3639 63.0159C19.4114 63.0159 13.8749 56.5902 13.8749 49.0571C13.8749 38.89 21.8442 32.7495 31.6925 32.7495H134.974C144.822 32.7495 152.792 38.89 152.792 49.0571C152.792 56.5902 147.255 63.0159 139.303 63.0159Z" fill="currentColor"></path>
+</svg>
+</div>
+        <div class="banner-text-container">
+          <p class="banner-text banner-upper-text">Built with Arena</p>
+          <p class="banner-text banner-lower-text">Content is user-generated and unverified</p>
+        </div>
+      </a>
+      <div class="banner-action-container banner-padding">
+        <button class="action-btn report-content-btn" style="display: block;" onclick="reportContent(event)" aria-label="Report content">
+          <svg class="report-icon" width="20" height="20"><use href="#icon-flag"></use></svg>
+        </button>
+        <button class="action-btn" onclick="dismissBanner(event)" aria-label="Close banner">
+          <svg width="20" height="20"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
     </div>
 
-    <button class="sound-control-btn" id="soundToggle" title="تشغيل/إيقاف الصوت">
-        <svg id="soundIcon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.17 9H2v6h2.17L9 19.83V4.17L4.17 9z"/>
-        </svg>
-    </button>
+    <div class="iframe-container">
+      <iframe id="preview-iframe" src="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" allow="
+          accelerometer;
+          autoplay;
+          camera;
+          encrypted-media;
+          fullscreen;
+          geolocation;
+          gyroscope;
+          microphone;
+          midi;
+          clipboard-read;
+          clipboard-write;
+          usb;
+          vr;
+          xr-spatial-tracking;
+          screen-wake-lock;
+          magnetometer;
+          ambient-light-sensor;
+          battery;
+          gamepad;
+          picture-in-picture;
+          display-capture;
+          bluetooth;
+        " referrerpolicy="origin-when-cross-origin"></iframe>
+    </div>
 
-    <nav id="nav"> 
-        <a href="#" class="nav-logo">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L13.5 9.5L21 8L14.5 13L17 21L12 16L7 21L9.5 13L3 8L10.5 9.5L12 2Z" fill="#ff2222"></path>
-            </svg>
-            SLAX HUB API
-        </a>
-    </nav>
+    <script type="text/javascript" crossorigin="anonymous" src="/ph/static/exception-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/surveys.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/exception-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/array/phc_LG7IJbVJqBsk584rbcKca0D5lV2vHguiijDrVji7yDM/config.js"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/dead-clicks-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/dead-clicks-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/exception-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/web-vitals.js?v=1.381.0"></script><script>
+      const iframe = document.getElementById("preview-iframe");
+      iframe.addEventListener("load", () => iframe.focus());
 
-    <section class="hero">
-        <div class="hero-badge"><span class="badge-dot"></span>Premium Executive Interface</div>
-        <h1 class="hero-title"><em>SLAX HUB API</em></h1>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!hasStorageKey("code_reported") || !hasStorageKey("survey_completed")) {
+          document.querySelector(".report-content-btn").style.display = "block";
+        }
+      });
 
-        <p class="hero-desc">الواجهة الرسمية للسكربت الأعظم في عالم روبلوكس. قوة برمجية لا مثيل لها، حماية مطلقة تتحدى الجميع، وتشفير احترافي يضمن لك التميز والبقاء دائماً في القمة.</p>
-        
-        <div class="hero-action-area">
-            <a href="https://discord.gg/ufMNhq3j42" target="_blank" class="btn-discord-wide">
-                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg>
-                 دخول سيرفر ديسكورد الدعم
-            </a>
-        </div>
+      function onCodePreviewBannerCTAClicked(event) {
+        posthog?.capture?.("code_preview_banner_cta_clicked");
+      }
 
-        <div class="loader-wrap">
-            <div class="code-block-wrapper">
-                <div class="code-header">
-                    <div class="code-title">
-                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                        SLAX HUB Script
-                    </div>
-                    <button class="copy-btn" id="copyBtn" title="نسخ الكود">
-                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                        </svg>
-                    </button>
-                </div>
-                <div class="code-content"> 
-                    <pre><code id="scriptText"><span class="hl-func">loadstring</span><span class="hl-punct">(</span><span class="hl-func">game</span><span class="hl-punct">:</span><span class="hl-func">HttpGet</span><span class="hl-punct">(</span><span class="hl-string">"<span id="dynamicUrl">https://slaxhub-api.vercel.app/script.lua</span>"</span><span class="hl-punct">))()</span></code></pre>
-                </div>
-            </div>
-        </div>
-    </section>
+      function reportContent(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!posthog || !posthog.capture || !posthog.setPersonProperties || !posthog.displaySurvey) return;
 
-    <script>
-        // الماوس
-        const cursor = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
-        let mx = 0, my = 0, rx = 0, ry = 0;
-        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
-        (function anim() { rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(anim); })();
+        if (!hasStorageKey("survey_completed")) {
+          posthog.setPersonProperties?.({
+            last_reported_message_id: MESSAGE_ID,
+            last_report_timestamp: Date.now(),
+          });
+          posthog.displaySurvey?.(REPORT_SURVEY_ID, {
+            ignoreConditions: true,
+            ignoreDelay: true,
+          });
+        }
+      }
 
-        // الصوت والفيديو
-        const bgVideo = document.getElementById('bgVideo');
-        const soundToggle = document.getElementById('soundToggle');
-        const soundIcon = document.getElementById('soundIcon');
-        window.addEventListener('DOMContentLoaded', () => { bgVideo.muted = true; bgVideo.play().catch(e=>console.log(e)); });
-        soundToggle.addEventListener('click', () => {
-            if (bgVideo.muted) {
-                bgVideo.muted = false; bgVideo.play();
-                soundIcon.innerHTML = `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`;
-                soundToggle.style.background = 'rgba(74, 222, 128, 0.25)'; soundToggle.style.borderColor = '#4ade80';
-            } else {
-                bgVideo.muted = true;
-                soundIcon.innerHTML = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.17 9H2v6h2.17L9 19.83V4.17L4.17 9z"/>`;
-                soundToggle.style.background = 'rgba(255, 34, 34, 0.25)'; soundToggle.style.borderColor = 'var(--primary)';
-            }
-        });
+      function dismissBanner(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        posthog?.capture?.("code_preview_banner_dismiss");
 
-        // الرابط الديناميكي للكود بناءً على رابط موقعك
-        const currentUrl = window.location.origin + '/script.lua';
-        document.getElementById('dynamicUrl').innerText = currentUrl;
-
-        // نسخ الكود
-        const copyBtn = document.getElementById('copyBtn');
-        copyBtn.addEventListener('click', () => {
-            const codeToCopy = `loadstring(game:HttpGet("${currentUrl}"))()`;
-            const el = document.createElement('textarea');
-            el.value = codeToCopy; document.body.appendChild(el); el.select();
-            try {
-                document.execCommand('copy');
-                const originalIcon = copyBtn.innerHTML;
-                copyBtn.innerHTML = `<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
-                copyBtn.classList.add('copied');
-                setTimeout(() => { copyBtn.innerHTML = originalIcon; copyBtn.classList.remove('copied'); }, 2000);
-            } catch (err) {}
-            document.body.removeChild(el);
-        });
+        const banner = document.getElementById("floating-banner");
+        banner.classList.add("dismissed");
+        setTimeout(() => banner.remove(), 300);
+      }
     </script>
-</body>
-</html>
+  <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;cfb6543e268d4ceb92c8170675caa481&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
 
 
-```
+</body></html>
