@@ -1,327 +1,324 @@
-<html><head>
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SLAX CODE | Source Code Viewer</title>
-    <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
-    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/">
-    <meta property="og:title" content="SLAX CODE | Source Code Viewer">
-    <meta property="og:description" content="Check out what I built in Arena's Code Arena - Content is user-generated and unverified">
-    <meta property="og:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/">
-    <meta property="twitter:title" content="SLAX CODE | Source Code Viewer">
-    <meta property="twitter:description" content="Check out what I built in Arena's Code Arena - Content is user-generated and unverified">
-    <meta property="twitter:image" content="https://screenshot-taker-prod.weichiang.workers.dev/message/019e9cc4-b669-783e-a38b-1d21d0e12d2a/og-image.webp">
+    <title>SLAX CODE | Premium Source Code Viewer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
-    <script type="text/javascript" async="" src="/ph/static/array.js"></script><script>
-      const REPORT_SURVEY_ID = "019a46ef-f7dd-0000-58be-14fbb8b91d15";
-      const MESSAGE_ID = "019e9cc4-b669-783e-a38b-1d21d0e12d2a";
-      const EVALUATION_SESSION_ID = "019e9cb7-2be5-7673-a28a-9bca4ce07740";
-      const getStorageKey = (prefix) => `${prefix}_${MESSAGE_ID}`;
-      const hasStorageKey = (prefix) => !!localStorage.getItem(getStorageKey(prefix));
-
-      // snippet below comes from posthog's documentation for running in html pages
-      // prettier-ignore
-      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-
-      const POSTHOG_API_KEY = "phc_LG7IJbVJqBsk584rbcKca0D5lV2vHguiijDrVji7yDM";
-      if (POSTHOG_API_KEY) {
-        posthog.init(POSTHOG_API_KEY, {
-          api_host: "/ph",
-          ui_host: "https://us.posthog.com",
-          person_profiles: "identified_only",
-          autocapture: false,
-          disable_session_recording: true,
-          before_send: (event) => {
-            if (event.event === "survey sent") {
-              // On the first survey answer sent, also send the report event
-              if (!hasStorageKey("code_reported")) {
-                localStorage.setItem(getStorageKey("code_reported"), "true");
-                posthog.capture?.("code_preview_banner_report");
-              }
-              // When the survey is completed, hide the report button
-              if (event.properties?.$survey_completed === true) {
-                localStorage.setItem(getStorageKey("survey_completed"), "true");
-                document.querySelector(".report-content-btn").style.display = "none";
-              }
-            }
-            return event;
-          },
-        });
-        posthog.register({ message_id: MESSAGE_ID, evaluation_session_id: EVALUATION_SESSION_ID });
-      }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-      * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+        
+        :root {
+            --bg-base: #060101;
+            --primary: #ff2222; 
+            --primary-glow: rgba(255, 34, 34, 0.6);
+            --gradient-aurora: linear-gradient(135deg, #ff2222, #990000, #ff5555);
+            --text-main: #f8fafc;
+            --text-muted: #e2e8f0;
+            --border-light: rgba(255, 255, 255, 0.15);
+        }
 
-a {
-  text-decoration: none;
-}
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { background: var(--bg-base); color: var(--text-main); font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: none; height: 100vh; display: flex; flex-direction: column; }
+        ::selection { background: var(--primary-glow); color: #fff; }
 
-html,
-body {
-  height: 100%;
-  overflow: hidden;
-}
+        /* مؤشر ماوس مخصص تفاعلي */
+        #cursor { position: fixed; width: 6px; height: 6px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, opacity 0.3s; box-shadow: 0 0 10px var(--primary); }
+        #cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid var(--primary-glow); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s, opacity 0.3s; }
+        
+        /* خلفية الفيديو */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 1, 1, 0.25) 0%, rgba(6, 1, 1, 0.55) 100%);
+        }
+        .noise { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.02; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+        
+        /* زر كتم الصوت */
+        .sound-control-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 999;
+            background: rgba(255, 34, 34, 0.2);
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        .sound-control-btn:hover { transform: scale(1.1); background: var(--primary); color: #000; }
 
-body {
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-  display: flex;
-  flex-direction: column;
-  background: #f5f5f5;
-}
+        /* التنقل */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(6, 1, 1, 0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-light); padding: 1rem 4rem; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .nav-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.15em; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 0.8rem; direction: ltr;}
+        .nav-logo svg { filter: drop-shadow(0 0 12px var(--primary-glow)); animation: floatLogo 3s ease-in-out infinite; }
+        
+        .nav-cta { padding: 0.7rem 1.8rem; border-radius: 8px; background: rgba(255, 34, 34, 0.1); border: 1px solid var(--border-focus); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; backdrop-filter: blur(10px); position: relative; overflow: hidden; box-shadow: 0 0 15px rgba(255, 34, 34, 0.3); }
+        .nav-cta:hover { background: var(--primary); color: #000; box-shadow: 0 0 25px var(--primary-glow); border-color: transparent; }
 
-/* Banner styles */
-.floating-banner {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  z-index: 1000;
-  animation: slideIn 0.3s ease-out;
-  display: flex;
-  align-items: center;
-  will-change: transform, opacity;
-}
+        /* حاوية العرض الرئيسية */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 2rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
 
-@keyframes slideIn {
-  from {
-    transform: translateY(100px) translateZ(0);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0) translateZ(0);
-    opacity: 1;
-  }
-}
+        .viewer-container {
+            width: 100%;
+            max-width: 1400px;
+            height: calc(100vh - 140px);
+            background: linear-gradient(180deg, rgba(28, 6, 6, 0.85) 0%, rgba(10, 2, 2, 0.95) 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255, 34, 34, 0.1);
+            display: flex;
+            flex-direction: column;
+            animation: fadeUp 0.8s ease forwards;
+        }
 
-.floating-banner.dismissed {
-  animation: slideOut 0.3s ease-out forwards;
-}
+        .viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: rgba(0,0,0,0.6);
+            border-bottom: 1px solid var(--border-light);
+        }
 
-@keyframes slideOut {
-  to {
-    transform: translateY(100px) translateZ(0);
-    opacity: 0;
-  }
-}
+        .viewer-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.05em;
+            direction: ltr;
+        }
 
-.banner-padding {
-  padding: 10px 16px;
-}
+        .viewer-title svg {
+            color: var(--primary);
+            filter: drop-shadow(0 0 5px var(--primary-glow));
+        }
 
-.banner-link-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  cursor: pointer;
-}
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
 
-.banner-logo {
-  display: flex;
-  align-items: center;
-  color: #2d2d2d;
-  flex-shrink: 0;
-}
+        .header-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            text-decoration: none;
+        }
 
-.banner-logo svg {
-  height: 28px;
-  width: auto;
-}
+        .header-btn:hover {
+            color: var(--primary);
+            background: rgba(255, 34, 34, 0.15);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
 
-.banner-text-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
+        .iframe-wrapper {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            background: #fff; /* خلفية بيضاء لتناسب المشروعات المعروضة بالداخل */
+        }
 
-.banner-text {
-  margin: 0;
-  white-space: nowrap;
-}
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
 
-.banner-upper-text {
-  color: #151617;
-  font-size: 14px;
-}
+        /* حركات الانيميشن */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
-.banner-lower-text {
-  color: #878c9f;
-  font-size: 10px;
-}
-
-.banner-action-container {
-  border-left: 1px solid rgba(45, 47, 53, 0.08);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  align-self: stretch;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  color: #999;
-  cursor: pointer;
-  transition: color 0.2s;
-  flex-shrink: 0;
-}
-
-.action-btn:hover {
-  color: #2d2d2d;
-}
-
-/* Iframe container styles */
-.iframe-container {
-  flex: 1;
-  position: relative;
-  background: white;
-  overflow: hidden;
-  min-height: 0;
-}
-
-iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
-
+        @media (max-width: 768px) {
+            nav { padding: 1rem 2rem; }
+            .main-content { padding: 90px 1rem 1rem; }
+            .viewer-container { height: calc(100vh - 110px); }
+        }
     </style>
-  <style type="text/css" id="__via_marker__"></style></head>
-  <body data-ryu-obtrusive-scrollbars="false">
-    <svg style="display: none">
-      <symbol id="icon-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path>
-      </symbol>
-      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 6 6 18"></path>
-        <path d="m6 6 12 12"></path>
-      </symbol>
-    </svg>
+</head>
+<body>
+    <!-- مؤشر الفأرة التفاعلي المخصص -->
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+    <div class="noise"></div>
+    
+    <!-- خلفية الفيديو المخصصة -->
+    <div class="video-background">
+        <video autoplay loop muted playsinline id="bgVideo">
+            <source src="https://www.image2url.com/r2/default/videos/1780141656933-bb5d11bb-d92f-4200-b182-ba0b827d2f4a.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
 
-    <div class="floating-banner" id="floating-banner">
-      <a href="https://arena.ai/code" target="_blank" rel="noopener noreferrer" class="banner-link-wrapper banner-padding" onclick="onCodePreviewBannerCTAClicked(event)">
-        <div class="banner-logo"><svg width="167" height="124" viewBox="0 0 167 124" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M57.5364 53.3142C52.1508 53.3142 47.7887 57.6763 47.7887 63.0618V123.88H53.9963V63.0618C53.9963 61.0989 55.5902 59.505 57.5531 59.505C59.5161 59.505 61.11 61.0989 61.11 63.0618V123.88H67.3176V63.0618C67.3176 57.6763 62.9555 53.3142 57.5699 53.3142H57.5364Z" fill="currentColor"></path>
-  <path d="M109.121 53.3142C103.735 53.3142 99.3734 57.6763 99.3734 63.0618V123.88H105.581V63.0618C105.581 61.0989 107.175 59.505 109.138 59.505C111.101 59.505 112.695 61.0989 112.695 63.0618V123.88H118.902V63.0618C118.902 57.6763 114.54 53.3142 109.155 53.3142H109.121Z" fill="currentColor"></path>
-  <path d="M83.3286 53.3142C77.9431 53.3142 73.5809 57.6763 73.5809 63.0618V123.88H79.7886V63.0618C79.7886 61.0989 81.3824 59.505 83.3454 59.505C85.3083 59.505 86.9022 61.0989 86.9022 63.0618V123.88H93.1098V63.0618C93.1098 57.6763 88.7477 53.3142 83.3622 53.3142H83.3286Z" fill="currentColor"></path>
-  <path d="M143.782 28.035L148.077 20.5691H158.06L166.667 0H0L8.60681 20.5691H18.5894L22.8676 28.035C14.5292 30.8872 7.66727 38.135 7.66727 49.0571C7.66727 59.9792 15.5526 69.2235 27.3639 69.2235C29.9477 69.2235 32.3468 68.6867 34.4776 67.7471V123.901H40.6684V62.7978C42.6146 60.1637 43.7555 56.8754 43.8393 53.1508C43.8393 53.1005 43.8561 53.0333 43.8561 52.9662C43.8561 52.9159 43.8393 52.8823 43.8393 52.832C43.8393 52.7985 43.8561 52.7649 43.8561 52.7314C43.8561 52.681 43.8393 52.6307 43.8393 52.5636C43.7722 50.047 43.1011 47.6981 41.9267 45.7016H124.74C123.566 47.6981 122.894 50.047 122.827 52.5636C122.827 52.6307 122.811 52.681 122.811 52.7314V52.9662C122.811 52.9662 122.827 53.1005 122.827 53.1508C122.911 56.8754 124.052 60.1637 125.998 62.7978V123.901H132.189V67.7471C134.32 68.6867 136.702 69.2235 139.303 69.2235C151.097 69.2235 158.999 59.5765 158.999 49.0571C158.999 38.5377 152.121 30.8872 143.782 28.035ZM12.734 14.3615L9.31146 6.20764H157.355L153.933 14.3615H12.734ZM140.93 20.5691L137.491 26.5586H29.1759L25.7365 20.5691H140.93ZM139.303 63.0159C133.246 63.0159 129.085 58.9222 129.018 52.8991C129.052 48.6377 131.803 45.7855 135.796 45.7352H135.914C138.414 45.7352 140.46 47.7988 140.46 49.9631V50.0637C140.41 51.3221 139.403 52.2951 138.145 52.2951C136.434 52.2951 135.041 53.6877 135.041 55.399C135.041 57.1103 136.434 58.5028 138.145 58.5028C142.843 58.5028 146.685 54.6943 146.685 49.9631C146.685 49.8121 146.651 49.6611 146.634 49.5269C146.383 43.9736 141.836 39.5443 135.83 39.5443H83.3166L82.9139 39.5275H82.4945L30.8369 39.5443C24.8305 39.5443 20.2839 43.9736 20.0322 49.5269C20.0154 49.6611 19.9819 49.8121 19.9819 49.9631C19.9819 54.6943 23.8239 58.5028 28.5216 58.5028C30.2329 58.5028 31.6254 57.1103 31.6254 55.399C31.6254 53.6877 30.2329 52.2951 28.5216 52.2951C27.2633 52.2951 26.2566 51.3221 26.1895 50.0637C26.1895 50.0302 26.2063 49.9966 26.2063 49.9631C26.2063 47.7988 28.2364 45.7352 30.753 45.7352H30.8536C34.8634 45.7855 37.6149 48.6377 37.6485 52.8991C37.5814 58.9222 33.4038 63.0159 27.3639 63.0159C19.4114 63.0159 13.8749 56.5902 13.8749 49.0571C13.8749 38.89 21.8442 32.7495 31.6925 32.7495H134.974C144.822 32.7495 152.792 38.89 152.792 49.0571C152.792 56.5902 147.255 63.0159 139.303 63.0159Z" fill="currentColor"></path>
-</svg>
-</div>
-        <div class="banner-text-container">
-          <p class="banner-text banner-upper-text">Built with Arena</p>
-          <p class="banner-text banner-lower-text">Content is user-generated and unverified</p>
+    <!-- زر التحكم بالصوت -->
+    <button class="sound-control-btn" id="soundToggle" title="تشغيل/إيقاف الصوت">
+        <svg id="soundIcon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.17 9H2v6h2.17L9 19.83V4.17L4.17 9z"/>
+        </svg>
+    </button>
+
+    <nav id="nav"> 
+        <a href="#" class="nav-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.5 9.5L21 8L14.5 13L17 21L12 16L7 21L9.5 13L3 8L10.5 9.5L12 2Z" fill="#ff2222"></path>
+            </svg>
+            SLAX CODE
+        </a>
+        <a href="https://discord.gg/vQdbCBpST5" target="_blank" class="nav-cta">مجتمع الديسكورد</a>
+    </nav>
+
+    <main class="main-content">
+        <div class="viewer-container">
+            <div class="viewer-header">
+                <div class="viewer-title">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                    SLAX Premium Viewer
+                </div>
+                <div class="action-btns">
+                    <a href="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" target="_blank" class="header-btn" title="فتح في نافذة جديدة">
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="iframe-wrapper">
+                <iframe 
+                    id="preview-iframe" 
+                    src="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" 
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" 
+                    allow="accelerometer; autoplay; camera; encrypted-media; fullscreen; geolocation; gyroscope; microphone; midi; clipboard-read; clipboard-write; usb; vr; xr-spatial-tracking; screen-wake-lock; magnetometer; ambient-light-sensor; battery; gamepad; picture-in-picture; display-capture; bluetooth;" 
+                    referrerpolicy="origin-when-cross-origin">
+                </iframe>
+            </div>
         </div>
-      </a>
-      <div class="banner-action-container banner-padding">
-        <button class="action-btn report-content-btn" style="display: block;" onclick="reportContent(event)" aria-label="Report content">
-          <svg class="report-icon" width="20" height="20"><use href="#icon-flag"></use></svg>
-        </button>
-        <button class="action-btn" onclick="dismissBanner(event)" aria-label="Close banner">
-          <svg width="20" height="20"><use href="#icon-close"></use></svg>
-        </button>
-      </div>
-    </div>
+    </main>
 
-    <div class="iframe-container">
-      <iframe id="preview-iframe" src="https://019e9cc4-b669-783e-a38b-1d21d0e12d2a.arena.site/?embed=true" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" allow="
-          accelerometer;
-          autoplay;
-          camera;
-          encrypted-media;
-          fullscreen;
-          geolocation;
-          gyroscope;
-          microphone;
-          midi;
-          clipboard-read;
-          clipboard-write;
-          usb;
-          vr;
-          xr-spatial-tracking;
-          screen-wake-lock;
-          magnetometer;
-          ambient-light-sensor;
-          battery;
-          gamepad;
-          picture-in-picture;
-          display-capture;
-          bluetooth;
-        " referrerpolicy="origin-when-cross-origin"></iframe>
-    </div>
+    <script>
+        // --- التحكم بالماوس ومؤشر الحركة ---
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        
+        document.addEventListener('mousemove', e => { 
+            mx = e.clientX; 
+            my = e.clientY; 
+            cursor.style.left = mx + 'px'; 
+            cursor.style.top = my + 'px'; 
+        });
+        
+        (function anim() { 
+            rx += (mx - rx) * 0.2; 
+            ry += (my - ry) * 0.2; 
+            ring.style.left = rx + 'px'; 
+            ring.style.top = ry + 'px'; 
+            requestAnimationFrame(anim); 
+        })();
+        
+        // تفاعلات الأزرار والماوس
+        document.querySelectorAll('a, button, .header-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => { 
+                ring.style.width = '60px'; ring.style.height = '60px'; 
+                ring.style.background = 'rgba(255, 34, 34, 0.1)';
+                ring.style.borderColor = 'var(--primary)'; 
+            });
+            el.addEventListener('mouseleave', () => { 
+                ring.style.width = '40px'; ring.style.height = '40px'; 
+                ring.style.background = 'transparent';
+                ring.style.borderColor = 'var(--primary-glow)'; 
+            });
+        });
 
-    <script type="text/javascript" crossorigin="anonymous" src="/ph/static/exception-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/surveys.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/exception-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/array/phc_LG7IJbVJqBsk584rbcKca0D5lV2vHguiijDrVji7yDM/config.js"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/dead-clicks-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/dead-clicks-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/exception-autocapture.js?v=1.381.0"></script><script type="text/javascript" crossorigin="anonymous" src="/ph/static/web-vitals.js?v=1.381.0"></script><script>
-      const iframe = document.getElementById("preview-iframe");
-      iframe.addEventListener("load", () => iframe.focus());
+        // إخفاء مؤشر الماوس عند الدخول إلى الإطار (Iframe) لتجنب التداخل
+        const iframeWrapper = document.querySelector('.iframe-wrapper');
+        iframeWrapper.addEventListener('mouseenter', () => {
+            cursor.style.opacity = '0';
+            ring.style.opacity = '0';
+        });
+        iframeWrapper.addEventListener('mouseleave', () => {
+            cursor.style.opacity = '1';
+            ring.style.opacity = '1';
+        });
 
-      document.addEventListener("DOMContentLoaded", () => {
-        if (!hasStorageKey("code_reported") || !hasStorageKey("survey_completed")) {
-          document.querySelector(".report-content-btn").style.display = "block";
-        }
-      });
+        // --- التحكم بصوت خلفية الفيديو ---
+        const bgVideo = document.getElementById('bgVideo');
+        const soundToggle = document.getElementById('soundToggle');
+        const soundIcon = document.getElementById('soundIcon');
 
-      function onCodePreviewBannerCTAClicked(event) {
-        posthog?.capture?.("code_preview_banner_cta_clicked");
-      }
+        soundToggle.addEventListener('click', () => {
+            if (bgVideo.muted) {
+                bgVideo.muted = false;
+                soundIcon.innerHTML = `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`;
+                soundToggle.style.background = 'rgba(74, 222, 128, 0.15)';
+                soundToggle.style.borderColor = '#4ade80';
+            } else {
+                bgVideo.muted = true;
+                soundIcon.innerHTML = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.17 9H2v6h2.17L9 19.83V4.17L4.17 9z"/>`;
+                soundToggle.style.background = 'rgba(255, 34, 34, 0.1)';
+                soundToggle.style.borderColor = 'var(--primary)';
+            }
+        });
 
-      function reportContent(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        if (!posthog || !posthog.capture || !posthog.setPersonProperties || !posthog.displaySurvey) return;
-
-        if (!hasStorageKey("survey_completed")) {
-          posthog.setPersonProperties?.({
-            last_reported_message_id: MESSAGE_ID,
-            last_report_timestamp: Date.now(),
-          });
-          posthog.displaySurvey?.(REPORT_SURVEY_ID, {
-            ignoreConditions: true,
-            ignoreDelay: true,
-          });
-        }
-      }
-
-      function dismissBanner(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        posthog?.capture?.("code_preview_banner_dismiss");
-
-        const banner = document.getElementById("floating-banner");
-        banner.classList.add("dismissed");
-        setTimeout(() => banner.remove(), 300);
-      }
+        // التركيز التلقائي على Iframe
+        const iframe = document.getElementById("preview-iframe");
+        iframe.addEventListener("load", () => iframe.focus());
     </script>
-  <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;cfb6543e268d4ceb92c8170675caa481&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+</body>
+</html>
 
-
-</body></html>
+```
